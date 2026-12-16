@@ -1674,3 +1674,27 @@ def test_runtime_port(request):
         "pytest_embedded_arduino_cli.plugin",
     )
     result.assert_outcomes(passed=1)
+
+
+def test_reports_serialize_for_parallel_workers(pytester: pytest.Pytester) -> None:
+    # pytest-xdist sends each worker's reports to the controller through pytest_report_to_serializable: what the plugin
+    # puts on a report must survive it as plain data (a pytest.Config on it stopped `pytest -n` with an INTERNALERROR)
+    pytester.makeconftest(
+        """
+import json
+
+CONFIG = []
+
+def pytest_configure(config):
+    CONFIG.append(config)
+
+def pytest_runtest_logreport(report):
+    config = CONFIG[0]
+    json.dumps(config.hook.pytest_report_to_serializable(config=config, report=report))
+"""
+    )
+    pytester.makepyfile("def test_one():\n    pass\n")
+    result = pytester.runpytest("-p", "no:embedded-arduino-cli", "-p", "pytest_embedded_arduino_cli.plugin")
+
+    assert "INTERNALERROR" not in result.stdout.str()
+    result.assert_outcomes(passed=1)

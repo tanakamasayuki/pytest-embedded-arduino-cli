@@ -4,6 +4,9 @@
 - (EN) Docs: show how to check from `summary.json` that required combinations passed (an all-skipped run exits with 0), and how to rerun the `unfinished` items after a stop.
 - (JA) Docs: 必須の組が通ったかを `summary.json` で確かめる方法（全件 skip でも終了値は 0）と、中断後に `unfinished` の item を流し直す方法を追加。
 
+- (EN) Fix `pytest -n` (pytest-xdist) stopping with an INTERNALERROR: the plugin put the `pytest.Config` on every test report, which a worker cannot send to the controller. Nothing read it; it is no longer set.
+- (JA) `pytest -n`（pytest-xdist）が INTERNALERROR で止まるのを直した。plugin がテストの報告ごとに `pytest.Config` を付けていて、worker から controller へ送れなかった。読む所はなかったので、付けないようにした。
+
 ## 1.12.0
 - (EN) Add the `pytest_arduino_cli_upload(config, role, port, profile, fqbn, sketch_dir, build_path)` hook. A plugin that writes the build itself, through a route the platform's upload tool does not reach, returns `True` and the plugin skips `arduino-cli upload`; `None` keeps `arduino-cli upload`. Called for the primary and each peer, inside the device lock, only when the run mode uploads; the upload log names the implementation that took it.
 - (JA) hook `pytest_arduino_cli_upload(config, role, port, profile, fqbn, sketch_dir, build_path)` を追加。platform の書き込みの道具が届かない経路で plugin が自分で書き込んだら `True` を返し、`arduino-cli upload` を実行しない。`None` なら `arduino-cli upload` のまま。primary と各 peer について、device lock の中で、upload する run mode のときだけ呼ぶ。upload のログに、引き受けた実装を出す。

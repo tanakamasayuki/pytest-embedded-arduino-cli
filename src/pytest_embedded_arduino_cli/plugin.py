@@ -347,7 +347,6 @@ def pytest_report_collectionfinish(config, items):
 def pytest_runtest_makereport(item, call):
     outcome = yield
     report = outcome.get_result()
-    report.config = item.config
     combination = item.stash.get(combinations.COMBINATION, None)
     report.arduino_profile = combination.primary if combination else None
     report.arduino_peers = dict(combination.peers) if combination else {}
