@@ -1,9 +1,10 @@
 # Changelog / 変更履歴
 
 ## Unreleased
+
+## 1.13.0
 - (EN) Docs: show how to check from `summary.json` that required combinations passed (an all-skipped run exits with 0), and how to rerun the `unfinished` items after a stop.
 - (JA) Docs: 必須の組が通ったかを `summary.json` で確かめる方法（全件 skip でも終了値は 0）と、中断後に `unfinished` の item を流し直す方法を追加。
-
 - (EN) Fix `pytest -n` (pytest-xdist) stopping with an INTERNALERROR: the plugin put the `pytest.Config` on every test report, which a worker cannot send to the controller. Nothing read it; it is no longer set.
 - (JA) `pytest -n`（pytest-xdist）が INTERNALERROR で止まるのを直した。plugin がテストの報告ごとに `pytest.Config` を付けていて、worker から controller へ送れなかった。読む所はなかったので、付けないようにした。
 
