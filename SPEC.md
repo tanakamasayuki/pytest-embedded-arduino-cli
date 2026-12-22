@@ -786,6 +786,15 @@ The plugin adds device-lock options to protect shared physical DUTs across concu
 The default is `auto`.
 This means normal real-board upload/test runs are protected without additional configuration, while build-only and default socket-based host runs do not wait for a physical-device lock.
 
+#### Upload time limits
+
+- `--upload-stall-timeout=SECONDS` (default `300`) limits the time without any new output (stdout or stderr) from `arduino-cli upload`
+- `--upload-timeout=SECONDS` (default `1800`) limits the whole upload
+- `0` disables a limit. Both apply to each `arduino-cli upload` of the primary and peers, not to the `pytest_arduino_cli_upload` hook
+- When a limit passes, send SIGQUIT to `arduino-cli` so that its goroutine dump stays in the test output, then kill every process of its session (on Windows, kill the process tree at once)
+- Retry once, with a pytest warning, only if no process other than a discovery was seen and nothing was printed; otherwise fail
+- The message states whether the upload tool had started and the `arduino-cli` version; the device lock is released as after any failed upload
+
 ### 14.7 pytest Standard Verbosity Integration
 
 - No additional dedicated verbose option is provided

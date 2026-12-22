@@ -5,6 +5,7 @@ from pathlib import Path
 import subprocess
 
 from .app import ArduinoCliBuildConfig
+from .upload_process import run_upload
 
 
 @dataclass(frozen=True)
@@ -15,6 +16,8 @@ class ArduinoCliUploadConfig:
     port: str | None = None
     extra_args: tuple[str, ...] = field(default_factory=tuple)
     cli_path: str = "arduino-cli"
+    timeout: float | None = None
+    stall_timeout: float | None = None
 
     @classmethod
     def from_build_config(
@@ -24,6 +27,8 @@ class ArduinoCliUploadConfig:
         port: str | None = None,
         extra_args: tuple[str, ...] = (),
         cli_path: str | None = None,
+        timeout: float | None = None,
+        stall_timeout: float | None = None,
     ) -> "ArduinoCliUploadConfig":
         return cls(
             sketch_dir=build_config.sketch_dir,
@@ -32,6 +37,8 @@ class ArduinoCliUploadConfig:
             port=port,
             extra_args=tuple(extra_args),
             cli_path=cli_path or build_config.cli_path,
+            timeout=timeout,
+            stall_timeout=stall_timeout,
         )
 
     def upload_command(self) -> list[str]:
@@ -45,6 +52,15 @@ class ArduinoCliUploadConfig:
         return command
 
     def upload(self, *, check: bool = True) -> subprocess.CompletedProcess[str]:
+        """Upload once; :class:`UploadTimeoutError` if a limit (None or 0: no limit) passes."""
+        if self.timeout or self.stall_timeout:
+            return run_upload(
+                self.upload_command(),
+                cwd=self.sketch_dir,
+                timeout=self.timeout,
+                stall_timeout=self.stall_timeout,
+                check=check,
+            )
         return subprocess.run(
             self.upload_command(),
             check=check,

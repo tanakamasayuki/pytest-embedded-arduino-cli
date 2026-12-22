@@ -205,6 +205,12 @@ uv run pytest tests/my_app \
 
 → [README](README.ja.md) の *主な option*
 
+### `arduino-cli upload printed nothing for ... seconds` や `did not return within ... seconds` と出る
+
+arduino-cliが固まったため止めました。書き込みの道具が起動していたかはメッセージに、arduino-cliが止まっていた場所はcaptureされたstderrに出ます。遅くても進捗を出し続けるuploadが止まるのは `--upload-timeout`（既定1800秒）だけです。それより長くかかる場合は延ばしてください。道具が長く何も出力しない場合は `--upload-stall-timeout`（既定300秒）を延ばしてください。portが多い環境のarduino-cli 1.6.0 / 1.6.1で繰り返す場合は、道具の起動前の固まりが起きない1.5.1を試してください。
+
+→ [README](README.ja.md) の *主な option*
+
 ## device とのやりとり
 
 ### シリアル出力が文字化けする

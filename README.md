@@ -135,6 +135,8 @@ uv run pytest
 - `--peer-profile=NAME:PROFILE`
 - `--peer-port=NAME:PORT`
 - `--clean`
+- `--upload-stall-timeout=SECONDS`
+- `--upload-timeout=SECONDS`
 - `--device-lock=auto|off|required`
 - `--device-lock-timeout=SECONDS`
 - `--device-lock-dir=PATH`
@@ -310,6 +312,12 @@ The directory is created only when an artifact is saved.
 
 `--arduino-test-missing-config` controls required ArduTest config that is not provided.
 The default is `skip`; use `error` when missing config should fail the pytest run.
+
+`--upload-stall-timeout` stops an `arduino-cli upload` that prints nothing for this many seconds (default 300), together with everything it started, and fails the test. An upload that takes minutes, such as a large ESP32 sketch at 115200 baud, keeps printing its progress and is not stopped. If your upload tool stays silent for longer, raise the limit.
+`--upload-timeout` limits the whole upload, printing or not (default 1800 seconds). `0` disables either limit.
+Some arduino-cli versions (seen with 1.6.0 and 1.6.1, on a machine with many ports) can hang forever in their port discovery, before or after the upload tool runs.
+If the upload tool had not started and nothing had been printed, the upload is retried once and a pytest warning reports the hang. Otherwise it is not retried, because the board may be partly written.
+Each attempt has its own limits. Uploads done by a `pytest_arduino_cli_upload` hook are not limited.
 
 `--device-lock` controls cross-process exclusion for physical DUTs.
 The default is `auto`.

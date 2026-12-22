@@ -789,6 +789,15 @@ platform が runtime の port の protocol（素の path なら `serial`、`wchl
 既定値は `auto` とする。
 これにより、通常の実機 upload/test run は追加設定なしで保護され、build only や既定の socket based host run では物理 device lock の待機を行わない。
 
+#### upload の制限時間
+
+- `--upload-stall-timeout=SECONDS`（既定 `300`）は、`arduino-cli upload` の出力（stdout と stderr）が増えない時間を制限する
+- `--upload-timeout=SECONDS`（既定 `1800`）は、upload 全体の時間を制限する
+- `0` はその制限を無効にする。どちらも primary と peer の `arduino-cli upload` 1 回ごとに適用し、hook `pytest_arduino_cli_upload` には適用しない
+- 時間切れでは `arduino-cli` に SIGQUIT を送って goroutine の一覧をテストの出力に残し、その後セッション内の全プロセスを kill する（Windows ではすぐにプロセスツリーを kill する）
+- discovery 以外のプロセスが一度も見えず、出力もない場合だけ、pytest の警告を出して 1 回やり直す。それ以外は失敗にする
+- メッセージに、書き込みの道具が起動していたかどうかと `arduino-cli` の版を入れる。device lock は、ほかの upload の失敗と同じく解放する
+
 ### 14.7 pytest 標準 verbosity 連携
 
 - 追加の専用 verbose option は設けない

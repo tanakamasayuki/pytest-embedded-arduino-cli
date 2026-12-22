@@ -5,6 +5,7 @@ from contextlib import ExitStack
 from pathlib import Path, PurePath, PureWindowsPath
 import shutil
 import shlex
+import warnings
 from typing import Any, Callable
 from types import ModuleType, SimpleNamespace
 
@@ -41,6 +42,7 @@ from .serial import (
     wait_for_socket_url,
 )
 from .state_cache import StateCache
+from .upload_process import UploadTimeoutError
 
 
 @dataclass(frozen=True)
@@ -80,6 +82,13 @@ def _should_build(run_mode: str) -> bool:
 
 def _should_upload(run_mode: str) -> bool:
     return run_mode in ("all", "test")
+
+
+def _timeout_seconds(value: str) -> float:
+    seconds = float(value)
+    if not 0 <= seconds < float("inf"):
+        raise ValueError(value)
+    return seconds
 
 
 def pytest_addoption(parser: pytest.Parser) -> None:
@@ -146,6 +155,24 @@ def pytest_addoption(parser: pytest.Parser) -> None:
         action="store_true",
         default=False,
         help="Pass --clean to arduino-cli compile and remove ArduTest artifacts before running.",
+    )
+    group.addoption(
+        "--upload-stall-timeout",
+        action="store",
+        type=_timeout_seconds,
+        default=300.0,
+        metavar="SECONDS",
+        help="Stop an arduino-cli upload that prints nothing for this time (default: 300, 0: no limit). "
+             "It is retried once only if the upload tool had not started.",
+    )
+    group.addoption(
+        "--upload-timeout",
+        action="store",
+        type=_timeout_seconds,
+        default=1800.0,
+        metavar="SECONDS",
+        help="Stop an arduino-cli upload that does not return within this time, even if it keeps printing "
+             "(default: 1800, 0: no limit).",
     )
     group.addoption(
         "--device-lock",
@@ -638,7 +665,15 @@ def _upload(request: pytest.FixtureRequest, flasher: ArduinoCliUploadConfig, rol
         _log_command(request.config, action=action, command=f"taken by {origin}", details=details)
         return
     _log_command(request.config, action=action, command=flasher.upload_command(), details=details)
-    flasher.upload()
+    try:
+        flasher.upload()
+    except UploadTimeoutError as e:
+        if not e.retry_safe:
+            raise
+        # Shown in the warnings summary: a passing run must not hide the hang.
+        warnings.warn(pytest.PytestWarning(f"{action} (port {flasher.port}): {e}; retrying once"), stacklevel=2)
+        _log_command(request.config, action=f"{action} retry", command=flasher.upload_command(), details=details)
+        flasher.upload()
 
 
 def _log_skip(config: pytest.Config, reason: str) -> None:
@@ -919,6 +954,8 @@ def arduino_cli_flasher(
     return ArduinoCliUploadConfig.from_build_config(
         arduino_cli_app,
         port=resolve_upload_port(request.config, profile=arduino_cli_app.profile),
+        timeout=request.config.getoption("upload_timeout"),
+        stall_timeout=request.config.getoption("upload_stall_timeout"),
     )
 
 
@@ -1067,6 +1104,8 @@ def arduino_cli_upload(
     arduino_cli_flasher = ArduinoCliUploadConfig.from_build_config(
         arduino_cli_app,
         port=resolve_upload_port(request.config, profile=arduino_cli_app.profile),
+        timeout=request.config.getoption("upload_timeout"),
+        stall_timeout=request.config.getoption("upload_stall_timeout"),
     )
 
     lock_info = _primary_device_lock_info(
@@ -1224,6 +1263,8 @@ def _prepare_peer_targets(request: pytest.FixtureRequest) -> list[PeerTarget]:
         flasher = ArduinoCliUploadConfig.from_build_config(
             app,
             port=resolve_peer_upload_port(target.runtime_port),
+            timeout=request.config.getoption("upload_timeout"),
+            stall_timeout=request.config.getoption("upload_stall_timeout"),
         )
         _upload(request, flasher, f"peer:{target.name}", f"peer {target.name} upload")
 

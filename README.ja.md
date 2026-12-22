@@ -135,6 +135,8 @@ uv run pytest
 - `--peer-profile=NAME:PROFILE`
 - `--peer-port=NAME:PORT`
 - `--clean`
+- `--upload-stall-timeout=SECONDS`
+- `--upload-timeout=SECONDS`
 - `--device-lock=auto|off|required`
 - `--device-lock-timeout=SECONDS`
 - `--device-lock-dir=PATH`
@@ -310,6 +312,12 @@ DUT が生成されなかった実行では `pytest-embedded` が log directory 
 
 `--arduino-test-missing-config` は、ArduTest の必須 config が未指定だった場合の扱いを指定します。
 既定値は `skip` です。未指定 config を pytest error にしたい場合は `error` を指定します。
+
+`--upload-stall-timeout` は、指定した秒数（既定 300）のあいだ何も出力しない `arduino-cli upload` を、そこから起動したプロセスごと止めてテストを失敗にします。ESP32 の大きい sketch を 115200 baud で書き込むような何分もかかる upload は、進捗を出し続けるので止めません。書き込みの道具がこれより長く黙る場合は延ばしてください。
+`--upload-timeout` は、出力の有無に関係なく upload 全体の時間を制限します（既定 1800 秒）。どちらも `0` で無効になります。
+arduino-cli の一部の版（port が多い環境の 1.6.0 と 1.6.1 で確認）は、書き込みの道具を起動する前か終わった後に、port の discovery で永久に止まることがあります。
+書き込みの道具がまだ起動しておらず、出力も 1 行もない場合だけ、1 回やり直し、止まったことを pytest の警告に出します。それ以外は、書き込みの途中かもしれないのでやり直しません。
+制限時間は 1 回の upload ごとに数えます。hook `pytest_arduino_cli_upload` による書き込みには効きません。
 
 `--device-lock` は、物理 DUT の process 間排他を制御します。
 既定値は `auto` です。

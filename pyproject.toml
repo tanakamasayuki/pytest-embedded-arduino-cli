@@ -18,6 +18,7 @@ dependencies = [
   "pytest-embedded-serial>=2.8",
   "PyYAML>=6.0",
   "portalocker>=2.8",
+  "psutil>=5.9",
 ]
 
 [project.entry-points.pytest11]

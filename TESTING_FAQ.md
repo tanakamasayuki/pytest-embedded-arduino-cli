@@ -205,6 +205,12 @@ Another pytest process may hold the device lock for that physical device. The de
 
 → [README](README.md), *Main options*
 
+### `arduino-cli upload printed nothing for ... seconds` / `did not return within ... seconds`
+
+arduino-cli hung and was stopped. The message says whether the upload tool had started, and the captured stderr shows where arduino-cli was. A slow upload that keeps printing its progress only meets `--upload-timeout` (default 1800 seconds); raise it if yours takes longer. If a tool stays silent for long, raise `--upload-stall-timeout` (default 300 seconds). If it hangs repeatedly with arduino-cli 1.6.0 or 1.6.1 on a machine with many ports, try 1.5.1, where the hang before the upload tool does not occur.
+
+→ [README](README.md), *Main options*
+
 ## Talking to the device
 
 ### Serial output is garbled

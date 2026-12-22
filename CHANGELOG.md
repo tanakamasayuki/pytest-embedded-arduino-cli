@@ -1,6 +1,8 @@
 # Changelog / 変更履歴
 
 ## Unreleased
+- (EN) Stop an `arduino-cli upload` that hangs, with all its child processes, and fail the test instead of blocking pytest and the device lock forever; arduino-cli 1.6.0 and 1.6.1 can hang in port discovery. `--upload-stall-timeout=SECONDS` (default 300) limits the time without output, so a slow upload that keeps printing its progress is not stopped, and `--upload-timeout=SECONDS` (default 1800) limits the whole upload; `0` disables either. If the upload tool had not started, the upload is retried once with a pytest warning. Adds a dependency on `psutil`.
+- (JA) 固まった `arduino-cli upload` を子プロセスごと止めてテストを失敗にし、pytest と device lock が永久に止まらないようにした。arduino-cli 1.6.0 と 1.6.1 は port の discovery で固まることがある。`--upload-stall-timeout=SECONDS`（既定 300）は出力のない時間を制限し、遅くても進捗を出し続ける upload は止めない。`--upload-timeout=SECONDS`（既定 1800）は upload 全体の時間を制限する。どちらも `0` で無効。書き込みの道具が起動していなかった場合は、pytest の警告を出して 1 回やり直す。依存に `psutil` を追加。
 
 ## 1.13.0
 - (EN) Docs: show how to check from `summary.json` that required combinations passed (an all-skipped run exits with 0), and how to rerun the `unfinished` items after a stop.
