@@ -11,6 +11,22 @@ INIT_FILE = ROOT / "src" / "pytest_embedded_arduino_cli" / "__init__.py"
 CHANGELOG = ROOT / "CHANGELOG.md"
 
 
+def bump_version(current: str, part: str) -> str:
+    major, minor, patch = map(int, current.split("."))
+    if part == "major":
+        return f"{major + 1}.0.0"
+    if part == "minor":
+        return f"{major}.{minor + 1}.0"
+    return f"{major}.{minor}.{patch + 1}"
+
+
+def current_version() -> str:
+    match = re.search(r'(?m)^version = "(\d+\.\d+\.\d+)"$', PYPROJECT.read_text(encoding="utf-8"))
+    if match is None:
+        raise RuntimeError("Failed to read version from pyproject.toml")
+    return match.group(1)
+
+
 def update_pyproject(version: str) -> None:
     text = PYPROJECT.read_text(encoding="utf-8")
     updated = re.sub(
@@ -71,10 +87,12 @@ def update_changelog(version: str) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Prepare release version and changelog.")
-    parser.add_argument("--version", required=True, help="Release version (e.g. 0.1.0)")
+    target = parser.add_mutually_exclusive_group(required=True)
+    target.add_argument("--bump", choices=("patch", "minor", "major"), help="Raise this part of the current version")
+    target.add_argument("--version", help="Release version (e.g. 0.1.0)")
     args = parser.parse_args()
 
-    version = args.version.strip()
+    version = bump_version(current_version(), args.bump) if args.bump else args.version.strip()
     if not re.fullmatch(r"\d+\.\d+\.\d+", version):
         raise SystemExit("Version must be semantic format: X.Y.Z")
 

@@ -683,7 +683,7 @@ uv run pytest examples/01_basic --profile=esp32 --port=/dev/ttyUSB0
 
 1. GitHub Actions を開く
 2. `Release` workflow を手動実行する
-3. `0.1.0` のような version を入力する
+3. version のどこを上げるかを `patch` / `minor` / `major` から選ぶ
 4. PyPI に publish するかを選ぶ
 
 workflow が行うこと:

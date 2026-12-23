@@ -680,7 +680,7 @@ Release flow:
 
 1. Open GitHub Actions
 2. Run the `Release` workflow manually
-3. Enter the release version such as `0.1.0`
+3. Choose which part of the version to raise: `patch`, `minor`, or `major`
 4. Choose whether to publish to PyPI
 
 The workflow will:
