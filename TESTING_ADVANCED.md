@@ -624,6 +624,23 @@ An unset variable passes an empty string rather than failing. If a value is requ
 
 See [`examples/02_env_define`](examples/02_env_define/README.md) for values and [`examples/10_build_flags`](examples/10_build_flags/README.md) for valueless flags.
 
+### Define values do not stay secret
+
+A value passed through `[defines]` can remain in these places after the run:
+
+- the firmware under `build/`, and the flash of the board it was written to
+- the command lines shown by a build error
+- the serial logs, if the sketch prints it
+- failure messages, and reports such as `summary.json` and `SUMMARY.txt`
+
+There are too many of them to **prevent leaks completely**. Assume the value will remain.
+
+- **Use values made for testing that do no harm if they leak.** Set up a test network or key instead of your everyday Wi-Fi or a production API key. This is the most reliable measure.
+- Check what is in `build/`, logs, and reports before publishing them or handing them over. GitHub Actions masks its secrets in the log view, but not inside files uploaded as artifacts.
+- Erase the whole flash before giving a board away ([`examples/06_erase_flash`](examples/06_erase_flash/README.md)).
+
+A value that must not be embedded in the firmware can be passed at run time through `dut`. It still ends up in the flash or the logs if the sketch stores or prints it.
+
 ### Choosing between them
 
 - **`.env`**: the standing settings for that machine. Not committed.

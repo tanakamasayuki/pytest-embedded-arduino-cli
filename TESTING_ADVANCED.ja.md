@@ -624,6 +624,23 @@ TEST_WIFI_PASSWORD=my-password
 
 値を渡す例は [`examples/02_env_define`](examples/02_env_define/README.ja.md)、値なしflagの例は [`examples/10_build_flags`](examples/10_build_flags/README.ja.md) にあります。
 
+### define の値は秘密にならない
+
+`[defines]` で渡した値は、使ったあとも次の場所に残ることがあります。
+
+- `build/` の firmware と、書き込んだ board の flash
+- ビルドエラーに出るコマンドライン
+- sketch が表示した場合のシリアルのログ
+- テストの失敗メッセージ、`summary.json` や `SUMMARY.txt` などのレポート
+
+通る場所が多いので、**完全には防げません**。残る前提で扱います。
+
+- **漏れても困らないテスト専用の値を使います。** 普段使いの Wi-Fi や本番の API キーではなく、テスト用のものを用意します。いちばん確実な対策です
+- `build/`、ログ、レポートを公開したり人に渡したりする前に、中身を確かめます。GitHub Actions の Secrets はログ画面では伏せられますが、artifact としてアップロードしたファイルの中身は伏せられません
+- board を手放すときは、flash を全消去します（[`examples/06_erase_flash`](examples/06_erase_flash/README.ja.md)）
+
+firmware に埋め込みたくない値は、`dut` 経由で実行時に渡せます。それでも、sketch が保存や表示をすれば flash やログに残ります。
+
 ### 使い分け
 
 - **`.env`**: その machine の常設設定。git に入れません。

@@ -377,6 +377,8 @@ uv run --env-file .env pytest my_app
 
 `.env` は環境ごとの設定なので、**git には入れません**。このリポジトリでも `.gitignore` に入れてあります。共有したい場合は、値を伏せた `.env.example` を置いて、各自がコピーして使う形にします。
 
+Wi-Fi のパスワードなどを `.env` から sketch へ渡す場合、git に入れなくても、値は `build/`、board、ログ、レポートに残ることがあります。漏れても困らないテスト専用の値を使ってください。詳しくは [上級者向けガイド](TESTING_ADVANCED.ja.md#define-の値は秘密にならない) にあります。
+
 board を使い分けるなら、profile ごとに分けて書けます。変数名は profile 名を大文字にし、`-` を `_` に置き換えたものです。
 
 ```bash

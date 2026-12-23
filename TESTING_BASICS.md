@@ -377,6 +377,8 @@ uv run --env-file .env pytest my_app
 
 A `.env` holds per-machine settings, so **do not commit it**. This repository lists it in `.gitignore`. To share the shape of it, add a `.env.example` with the values blanked out and have everyone copy it.
 
+When you pass something like a Wi-Fi password from `.env` to the sketch, keeping it out of Git is not enough: the value can remain in `build/`, on the board, in logs, and in reports. Use test-only values that do no harm if they leak. See the [advanced guide](TESTING_ADVANCED.md#define-values-do-not-stay-secret).
+
 If you switch between boards, you can set one per profile. The variable name is the profile name upper-cased with `-` replaced by `_`.
 
 ```bash
