@@ -27,17 +27,8 @@ void test_add_handles_negative_values(void)
   TEST_ASSERT_EQUAL_INT(-1, add_test.add(2, -3));
 }
 
-void setup()
+void runTests()
 {
-  Serial.begin(115200);
-
-  // pytest opens the port seconds after the board has started, so repeat until it answers.
-  while (Serial.available() == 0)
-  {
-    Serial.println("READY");
-    delay(200);
-  }
-
   UNITY_BEGIN();
   RUN_TEST(test_add_returns_sum_for_positive_integers);
   RUN_TEST(test_add_returns_zero_for_zero_inputs);
@@ -45,7 +36,27 @@ void setup()
   UNITY_END();
 }
 
+void setup()
+{
+  Serial.begin(115200);
+}
+
 void loop()
 {
-  delay(1000);
+  if (Serial.available() == 0)
+  {
+    return;
+  }
+
+  String line = Serial.readStringUntil('\n');
+  line.trim();
+
+  if (line == "?")
+  {
+    Serial.println("READY");
+  }
+  else if (line == "run")
+  {
+    runTests();
+  }
 }

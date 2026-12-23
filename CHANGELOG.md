@@ -3,8 +3,10 @@
 ## Unreleased
 - (EN) Examples: update `esp32:esp32` to 4.0.0.
 - (JA) Examples: `esp32:esp32` を 4.0.0 に更新。
-- (EN) Examples: fix sketches that printed their result once, one second after boot. pytest opens the port 2 to 6 seconds after the upload resets the board, so the tests could miss it; the sketches now repeat `READY` until the test answers.
-- (JA) Examples: 起動の 1 秒後に結果を 1 回だけ出していた sketch を修正。pytest が port を開くのは upload のリセットから 2〜6 秒後なので、テストが取りこぼすことがあった。テストが応答するまで `READY` を繰り返すようにした。
+- (EN) Examples: follow the guides. Tests now ask until the sketch answers instead of relying on output printed once after boot, which was missed when the port was opened late or when opening it reset the board; values are read up to the end of the line, so `BOOT_COUNT 1` no longer accepts 12. `02_env_define` gains the `esp32s3` profile its README described, and its sketch starts over when joining the access point stalls.
+- (JA) Examples: ガイドに沿うように見直し。起動後に 1 回だけ出す文字列に頼るのをやめ、sketch が応答するまでテストから問い合わせるようにした。これまでは、port を開くのが遅いときや、開くとリセットされる board で取りこぼしていた。値は行末まで読むようにし、`BOOT_COUNT 1` が 12 でも通る問題をなくした。`02_env_define` に、README で説明していた `esp32s3` profile を追加し、Wi-Fi の接続が進まないときは sketch が接続をやり直すようにした。
+- (EN) Docs: recommend asking from pytest on real hardware; repeating `READY` in the sketch is not enough on boards that reset when the port is opened.
+- (JA) Docs: 実機では pytest から問い合わせる方法を推奨。port を開くとリセットされる board では、sketch が `READY` を繰り返すだけでは足りない。
 - (EN) Docs: update the GitHub Actions versions in the workflow samples to those running on Node.js 24.
 - (JA) Docs: ワークフローの例の GitHub Actions を、Node.js 24 で動く版に更新。
 

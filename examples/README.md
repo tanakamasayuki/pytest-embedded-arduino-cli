@@ -98,7 +98,8 @@ uv run pytest examples/01_basic examples/03_dut_input --profile=uno --run-mode=b
 ## Maintaining examples
 
 - Keep each example focused on one subject.
-- Prefer a handshake pytest can query over one startup-only message.
+- Do not rely on one startup-only message or a fixed wait. Let pytest ask again until the sketch answers ([Basics: The device does not answer at the start of a test](../TESTING_BASICS.md#the-device-does-not-answer-at-the-start-of-a-test)).
+- End a pattern that reads a value with `\r?\n` ([Advanced: Terminate a trailing variable-length field](../TESTING_ADVANCED.md#terminate-a-trailing-variable-length-field-at-the-end-of-the-line)).
 - State the command, required board/core, and expected result in each README.
 - Link new features from this table and the relevant guide section in both directions.
 - Keep one `.ino` per test directory and move supporting code to `.h` / `.cpp`.

@@ -13,14 +13,13 @@
 テストルート:
 
 - `tests/pyproject.toml`
-- `tests/pytest.ini`
 - `tests/.env.example`
 - `tests/run_wsl.sh`
 
 `tests/pyproject.toml` は、このテストワークスペースを `uv` で実行するための設定です。
 
-プロジェクトルートの `.gitignore` は、このリポジトリのトップと同じ方針に寄せています。
-Python / `uv` のローカル生成物、HTML レポート、各種キャッシュを無視しつつ、この構成向けに runner ごとの `tests/**/build/` も追加しています。
+プロジェクトルートの `.gitignore` は、Python のローカル生成物、テスト結果、HTML レポート、各種キャッシュを無視しつつ、この構成向けに runner ごとの `tests/**/build/` も追加しています。
+`uv.lock` は除外しません。実際のプロジェクトでは、同じ環境を再現できるように commit してください（このサンプルでは、リポジトリ側の設定で除外しているため含めていません）。
 
 実行コマンドは `tests/` から使います。
 

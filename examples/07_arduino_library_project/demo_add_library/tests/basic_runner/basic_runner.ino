@@ -1,16 +1,7 @@
 #include <DemoAdd.h>
 
-void setup()
+void addNumbers()
 {
-  Serial.begin(115200);
-
-  // pytest opens the port seconds after the board has started, so repeat until it answers.
-  while (Serial.available() == 0)
-  {
-    Serial.println("READY");
-    delay(200);
-  }
-
   DemoAdd demo;
   int result = demo.add(1, 2);
 
@@ -18,6 +9,27 @@ void setup()
   Serial.println(result);
 }
 
+void setup()
+{
+  Serial.begin(115200);
+}
+
 void loop()
 {
+  if (Serial.available() == 0)
+  {
+    return;
+  }
+
+  String line = Serial.readStringUntil('\n');
+  line.trim();
+
+  if (line == "?")
+  {
+    Serial.println("READY");
+  }
+  else if (line == "add")
+  {
+    addNumbers();
+  }
 }

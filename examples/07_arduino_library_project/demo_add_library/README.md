@@ -14,7 +14,6 @@ Project root:
 Test root:
 
 - `tests/pyproject.toml`
-- `tests/pytest.ini`
 - `tests/.env.example`
 - `tests/run_wsl.sh`
 
@@ -22,11 +21,11 @@ Test root:
 This example also adds `pytest-html` as a regular dependency.
 The tests can run without it, but it is useful in practice because it produces an HTML report as `report.html`.
 
-`tests/pytest.ini` contains that HTML report configuration.
-It also ignores a warning from `pytest-embedded` that is usually not meaningful in day-to-day use.
+`PYTEST_ADDOPTS` in `tests/.env.example` turns on that HTML report.
+`tests/pyproject.toml` also ignores a warning from `pytest-embedded` that is usually not meaningful in day-to-day use.
 
-The project-root `.gitignore` follows the same policy as this repository's top-level ignore list.
-It ignores Python and `uv` local files, the HTML report, and common caches, and adds `tests/**/build/` for per-runner Arduino CLI build output in this layout.
+The project-root `.gitignore` ignores Python local files, generated test results, the HTML report, and common caches, and adds `tests/**/build/` for per-runner Arduino CLI build output in this layout.
+`uv.lock` is not ignored: commit it in a real project so that the environment can be reproduced. It is absent here only because this repository ignores it.
 
 Run commands from `tests/`.
 

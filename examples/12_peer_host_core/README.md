@@ -36,5 +36,5 @@ The plugin uploads the primary DUT first.
 The test lists `dut` before `peers`, so the normal `dut` fixture connects to the primary DUT next, and then `peers` uploads and connects peer DUTs in peer name order. Fixtures are set up in the order the test function lists them.
 
 This sample avoids one-shot boot messages.
-The test sends `ready?` to each DUT after pytest has connected, then expects each READY response.
+The test sends `ready?` to each DUT after pytest has connected, and repeats it until the READY response arrives.
 That keeps the sample small while matching a safer pattern for real serial hardware.

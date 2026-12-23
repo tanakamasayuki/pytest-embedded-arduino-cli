@@ -14,13 +14,13 @@
 実行例:
 
 ```bash
-uv run pytest -s examples/05_nvs_persistent --port=/dev/ttyUSB0
+uv run pytest -s examples/05_nvs_persistent --profile=esp32 --port=/dev/ttyUSB0
 ```
 
-この sketch は `Preferences` に起動回数を保存します。
-ESP32 では erase なしで同じテストを繰り返すと、保存された値が次回以降にも残り、起動回数が増えていきます。
+この sketch は、テストから問い合わせを受けた回数を `Preferences` に保存します。
+ESP32 では erase なしで同じテストを繰り返すと、保存された値が次回以降にも残り、回数が増えていきます。
 
-テスト自体は `BOOT_COUNT <n>` が出力されることだけを確認します。
+テスト自体は `RUN_COUNT <n>` が出力されることだけを確認します。
 永続化の違いを見たい場合は、同じコマンドを複数回実行して表示値を比較してください。
 
 同じ注意点は SPIFFS のような永続ストレージにも当てはまります。

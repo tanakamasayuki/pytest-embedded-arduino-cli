@@ -10,7 +10,7 @@ This sample demonstrates a minimal Unity-based test sketch for ESP32.
 
 You can test the same logic by printing text and checking it with `dut.expect(...)`,
 but Unity simplifies the checking side because the framework formats the test result for you.
-On the Python side, `dut.expect_unity_test_output(...)` is enough to validate the run.
+On the Python side, `dut.expect_unity_test_output(...)` is enough to check the results.
 
 ESP32 provides `unity.h` in its standard Arduino environment, so this sample works without adding an extra Unity library.
 For boards such as `uno`, Unity is not available in the same way, so you would need to add and manage it separately if you want the same style.
@@ -18,9 +18,9 @@ For boards such as `uno`, Unity is not available in the same way, so you would n
 Example:
 
 ```bash
-uv run pytest -s examples/04_unity_basic --port=/dev/ttyUSB0
+uv run pytest -s examples/04_unity_basic --profile=esp32 --port=/dev/ttyUSB0
 ```
 
-The sketch repeats `READY` until the test answers, then runs two Unity test cases and prints the standard Unity summary.
+The test asks until the sketch answers and then sends `run`. The sketch runs two Unity test cases and prints the standard Unity summary.
 
 The actual sketch lives under `unity_basic/`.

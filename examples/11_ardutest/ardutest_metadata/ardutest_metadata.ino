@@ -14,7 +14,6 @@ ARDUTEST_REQUIRE_CONFIG(test_sample_rate, "sample_rate");
 void setup()
 {
   Serial.begin(115200);
-  delay(1000);
   ArduTest.begin();
 }
 

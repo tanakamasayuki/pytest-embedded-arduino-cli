@@ -10,14 +10,14 @@
 - `uno` のような非対応 profile は `sketch.yaml` に含めておらず、指定した場合は build 前に skip されます
 
 この例は `05_nvs_persistent` と対になるものです。
-どちらも ESP32 の `Preferences` に起動回数を保存しますが、こちらは upload 前に flash 全体を消去するため、保存値が毎回リセットされます。
+どちらも ESP32 の `Preferences` にテストの回数を保存しますが、こちらは upload 前に flash 全体を消去するため、保存値が毎回リセットされます。
 
 実行例:
 
 ```bash
-uv run pytest -s examples/06_erase_flash --port=/dev/ttyUSB0
+uv run pytest -s examples/06_erase_flash --profile=esp32 --port=/dev/ttyUSB0
 ```
 
-erase が正しく行われていれば、毎回 `BOOT_COUNT 1` が出力されます。
+erase が正しく行われていれば、毎回 `RUN_COUNT 1` が出力されます。
 
 実際の sketch は `nvs_erase_flash/` 配下にあります。

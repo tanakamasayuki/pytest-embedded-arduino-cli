@@ -638,7 +638,7 @@ def test_bad(dut):
 
 It fails where three seconds is not enough. It wastes three seconds every run where one would do.
 
-Wait for **an actual reply** instead. There are two ways to do it and you can pick either.
+Wait for **an actual reply** instead. There are two ways to do it. On real hardware, use method A.
 
 ### Method A: poll from pytest
 
@@ -748,7 +748,7 @@ This really happens. With two boards, the one that finishes flashing first boots
 
 With a host core over a socket the output is retained, so this is much less likely there.
 
-If you use method B on real hardware, either have the sketch repeat `READY` or move to method A. For states that are announced once at the moment they happen, also let the sketch answer the current value on a query, so a test never has to wait for the announcement.
+**Use method A on real hardware.** Repeating `READY` in the sketch is still not enough on some boards. A board that resets when the port is opened, such as the Arduino Uno, can deliver a stale `READY` printed before that reset, and a command sent right after it is lost during the reset. This failure was observed on an Uno. Method A is not affected, because it asks again until the answer arrives. All [examples](examples/README.md) let pytest ask. For states that are announced once at the moment they happen, also let the sketch answer the current value on a query, so a test never has to wait for the announcement.
 
 ## Summary
 

@@ -461,7 +461,7 @@ build と upload の順は固定です。
 `def test_x(dut, peers)` なら、primary に接続してから peer を upload します。`def test_x(peers, dut)` なら、peer の upload と接続が先です。
 
 実機 serial では、reset や upload 直後に sketch が短時間だけ出力する起動メッセージを Python 側が取りこぼす可能性があります。
-host Arduino core の socket 実行では問題になりにくいですが、実機テストでは READY の再送か、Python 側からの入力を待つ handshake を用意することを推奨します。固定時間の待機は確実ではありません。port が開くまでの時間は PC の負荷で変わり、6 秒を超えた実測もあります。
+host Arduino core の socket 実行では問題になりにくいですが、実機テストでは起動時の出力に頼らず、sketch が応答するまで Python 側から問い合わせ直すことを推奨します。固定時間の待機は確実ではありません。port が開くまでの時間は PC の負荷で変わり、6 秒を超えた実測もあります。[テストの基本](TESTING_BASICS.ja.md#テストの最初は応答しない時間がある)を参照してください。
 
 peer 設定のために `sketch.yaml` は拡張しません。
 各 peer ディレクトリは、`.ino` と `sketch.yaml` を持つ通常の sketch ディレクトリです。

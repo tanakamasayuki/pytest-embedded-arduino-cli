@@ -98,7 +98,8 @@ uv run pytest examples/01_basic examples/03_dut_input --profile=uno --run-mode=b
 ## exampleを保守するとき
 
 - 主題を1つに絞る
-- 起動時に一度だけ出す文字列より、pytestから問い合わせ可能なhandshakeを優先する
+- 起動時に一度だけ出す文字列や固定時間の待ちに頼らない。sketchが応答するまでpytestから問い合わせ直す（[基本: テストの最初は応答しない時間がある](../TESTING_BASICS.ja.md#テストの最初は応答しない時間がある)）
+- 値を読むpatternは `\r?\n` まで含める（[応用: expectの落とし穴](../TESTING_ADVANCED.ja.md#末尾の可変長フィールドは行末で止める)）
 - 実行コマンド、必要なboard/core、期待する結果を各READMEに書く
 - 新機能を追加したら、この表と対応するガイド節を相互リンクする
 - 同じディレクトリの `.ino` は1つにし、補助コードは `.h` / `.cpp` にする

@@ -14,7 +14,6 @@ TEST_CASE(test_numbers_match)
 void setup()
 {
   Serial.begin(115200);
-  delay(1000);
   ArduTest.begin();
 }
 

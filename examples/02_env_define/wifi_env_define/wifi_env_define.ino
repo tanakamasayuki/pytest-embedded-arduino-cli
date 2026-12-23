@@ -1,18 +1,10 @@
 #include <WiFi.h>
 
-constexpr unsigned long WIFI_TIMEOUT_MS = 30000;
+constexpr int WIFI_ATTEMPTS = 3;
+constexpr unsigned long WIFI_ATTEMPT_MS = 20000;
 
-void setup()
+void connectWifi()
 {
-  Serial.begin(115200);
-
-  // pytest opens the port seconds after the board has started, so repeat until it answers.
-  while (Serial.available() == 0)
-  {
-    Serial.println("READY");
-    delay(200);
-  }
-
   if (String(WIFI_SSID).isEmpty())
   {
     Serial.println("WIFI_ERROR missing_ssid");
@@ -20,12 +12,18 @@ void setup()
   }
 
   WiFi.mode(WIFI_STA);
-  WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
 
-  const unsigned long start = millis();
-  while (WiFi.status() != WL_CONNECTED && millis() - start < WIFI_TIMEOUT_MS)
+  // Joining usually takes a few seconds but occasionally stalls, so start over a few times.
+  for (int attempt = 0; attempt < WIFI_ATTEMPTS && WiFi.status() != WL_CONNECTED; attempt++)
   {
-    delay(250);
+    WiFi.disconnect();
+    WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
+
+    const unsigned long start = millis();
+    while (WiFi.status() != WL_CONNECTED && millis() - start < WIFI_ATTEMPT_MS)
+    {
+      delay(250);
+    }
   }
 
   if (WiFi.status() != WL_CONNECTED)
@@ -38,7 +36,27 @@ void setup()
   Serial.println(WiFi.localIP());
 }
 
+void setup()
+{
+  Serial.begin(115200);
+}
+
 void loop()
 {
-  delay(1000);
+  if (Serial.available() == 0)
+  {
+    return;
+  }
+
+  String line = Serial.readStringUntil('\n');
+  line.trim();
+
+  if (line == "?")
+  {
+    Serial.println("READY");
+  }
+  else if (line == "connect")
+  {
+    connectWifi();
+  }
 }

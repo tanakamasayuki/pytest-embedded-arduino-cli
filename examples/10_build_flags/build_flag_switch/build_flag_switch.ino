@@ -1,7 +1,5 @@
-void setup() {
-  Serial.begin(115200);
-  delay(100);
-
+void printFlags()
+{
 #ifdef PYTEST_BUILD
   Serial.println("PYTEST_BUILD enabled");
 #else
@@ -21,4 +19,27 @@ void setup() {
 #endif
 }
 
-void loop() {}
+void setup()
+{
+  Serial.begin(115200);
+}
+
+void loop()
+{
+  if (Serial.available() == 0)
+  {
+    return;
+  }
+
+  String line = Serial.readStringUntil('\n');
+  line.trim();
+
+  if (line == "?")
+  {
+    Serial.println("READY");
+  }
+  else if (line == "flags?")
+  {
+    printFlags();
+  }
+}

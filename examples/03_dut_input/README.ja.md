@@ -16,7 +16,7 @@
 実行例:
 
 ```bash
-uv run pytest examples/03_dut_input --port=/dev/ttyUSB0
+uv run pytest examples/03_dut_input --profile=esp32 --port=/dev/ttyUSB0
 ```
 
 他の profile を使う例:
@@ -25,6 +25,6 @@ uv run pytest examples/03_dut_input --port=/dev/ttyUSB0
 uv run pytest examples/03_dut_input --profile uno --port=/dev/ttyACM0
 ```
 
-テストは `READY` を待ってから `dut.write(...)` で1行送り、デバイスからの応答を検証します。
+テストは sketch が `READY` と答えるまで問い合わせてから `dut.write(...)` で1行送り、デバイスからの応答を検証します。
 
 実際の sketch は `serial_dut_input/` 配下にあります。

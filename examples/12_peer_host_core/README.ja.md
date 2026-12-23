@@ -36,5 +36,5 @@ plugin は primary DUT を先に upload します。
 このテストは引数に `dut` を `peers` より先に並べているので、次に通常の `dut` fixture が primary DUT へ接続し、その後 `peers` が peer DUT を peer 名順で upload / connect します。fixture はテスト関数の引数に並べた順に用意されます。
 
 このサンプルでは、起動直後に一度だけ READY を出す方式は使いません。
-pytest が接続した後に各 DUT へ `ready?` を送り、それぞれの READY 応答を確認します。
+pytest が接続した後に各 DUT へ `ready?` を送り、READY の応答が届くまで送り直します。
 サンプルを軽く保ちつつ、実機 serial でも取りこぼしにくい形にしています。

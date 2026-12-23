@@ -2,27 +2,40 @@
 
 Preferences preferences;
 
+// Counted on request, not at boot: opening the serial port resets some boards.
+void countRun()
+{
+  preferences.begin("pytest-demo", false);
+  unsigned int runCount = preferences.getUInt("run_count", 0);
+  runCount += 1;
+  preferences.putUInt("run_count", runCount);
+  preferences.end();
+
+  Serial.print("RUN_COUNT ");
+  Serial.println(runCount);
+}
+
 void setup()
 {
   Serial.begin(115200);
-
-  // pytest opens the port seconds after the board has started, so repeat until it answers.
-  while (Serial.available() == 0)
-  {
-    Serial.println("READY");
-    delay(200);
-  }
-
-  preferences.begin("pytest-demo", false);
-  unsigned int bootCount = preferences.getUInt("boot_count", 0);
-  bootCount += 1;
-  preferences.putUInt("boot_count", bootCount);
-  preferences.end();
-
-  Serial.print("BOOT_COUNT ");
-  Serial.println(bootCount);
 }
 
 void loop()
 {
+  if (Serial.available() == 0)
+  {
+    return;
+  }
+
+  String line = Serial.readStringUntil('\n');
+  line.trim();
+
+  if (line == "?")
+  {
+    Serial.println("READY");
+  }
+  else if (line == "count")
+  {
+    countRun();
+  }
 }

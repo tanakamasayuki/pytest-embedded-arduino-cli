@@ -14,13 +14,13 @@ On `uno`, the behavior is different and EEPROM would be a closer topic, but this
 Example:
 
 ```bash
-uv run pytest -s examples/05_nvs_persistent --port=/dev/ttyUSB0
+uv run pytest -s examples/05_nvs_persistent --profile=esp32 --port=/dev/ttyUSB0
 ```
 
-This sketch stores a boot counter in `Preferences`.
+This sketch counts the requests from the test in `Preferences`.
 On ESP32, rerunning the test without erase will usually increase the stored value across runs.
 
-The test only verifies that `BOOT_COUNT <n>` is reported.
+The test only verifies that `RUN_COUNT <n>` is reported.
 To observe persistence, run the same command more than once and compare the printed value.
 
 The same consideration applies to SPIFFS-like persistent storage.

@@ -14,7 +14,6 @@
 テストルート:
 
 - `tests/pyproject.toml`
-- `tests/pytest.ini`
 - `tests/.env.example`
 - `tests/run_wsl.sh`
 
@@ -22,11 +21,11 @@
 この例では必須依存に `pytest-html` も追加しています。
 なくてもテスト自体は動きますが、結果を `report.html` として確認できるので、実プロジェクトではあると便利です。
 
-`tests/pytest.ini` には、その HTML レポート出力設定を入れています。
-あわせて、`pytest-embedded` 由来の実用上ほぼ意味のない warning を無視する設定も入れています。
+HTML レポートの出力は `tests/.env.example` の `PYTEST_ADDOPTS` で指定しています。
+`tests/pyproject.toml` には、`pytest-embedded` 由来の実用上ほぼ意味のない warning を無視する設定も入れています。
 
-プロジェクトルートの `.gitignore` は、このリポジトリのトップと同じ方針に寄せています。
-Python / `uv` のローカル生成物、HTML レポート、各種キャッシュを無視しつつ、この構成向けに runner ごとの `tests/**/build/` も追加しています。
+プロジェクトルートの `.gitignore` は、Python のローカル生成物、テスト結果、HTML レポート、各種キャッシュを無視しつつ、この構成向けに runner ごとの `tests/**/build/` も追加しています。
+`uv.lock` は除外しません。実際のプロジェクトでは、同じ環境を再現できるように commit してください（このサンプルでは、リポジトリ側の設定で除外しているため含めていません）。
 
 実行コマンドは `tests/` から使います。
 
