@@ -533,6 +533,14 @@ uv run --env-file .env pytest tests/my_app --port=/dev/ttyACM0
 `PYTEST_BUILD` のようなテスト用 flag は plugin が自動では付与しません。
 必要な project が `build_config.toml` の `[flags]` で明示してください。
 
+**define で渡した値は秘密になりません。** `build/` の firmware と board の flash に残り、ビルドエラーに出るコマンドライン、シリアルのログ、テストの失敗メッセージ、レポートにも載ることがあります。完全には防げないので、次のようにしてください。
+
+- 漏れても困らないテスト専用の値（テスト用の Wi-Fi など）を使う
+- `build/` や実行結果のログ、レポートを、中身を確かめずに公開したり人に渡したりしない。GitHub Actions の Secrets はログ画面では伏せられますが、artifact としてアップロードしたファイルの中身は伏せられません
+- 使い終わった board を手放すときは、flash を全消去する（[`06_erase_flash`](examples/06_erase_flash/README.ja.md)）
+
+`dut` 経由で実行時に渡せば、define としては firmware に残りません。ただし、sketch が保存や表示をすれば、flash やログに残ります。
+
 これらの defines/flags は `arduino-cli compile --build-property <property>=...` で渡され、plugin が空の投入先プロパティを自動選択します。まず `build.extra_flags`、次に `build.defines` を優先し、ESP32 の board option などで両方が埋まっている場合は `compiler.cpp.extra_flags` と `compiler.c.extra_flags` のような空の C/C++ compile flag property に fallback します。検出プローブを省いて約1秒速くしたい場合は、投入先を明示できます。
 
 ```toml

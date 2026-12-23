@@ -532,6 +532,14 @@ This allows the test or sketch code to decide how to handle missing settings.
 The plugin does not add test flags such as `PYTEST_BUILD` automatically.
 Projects that need them should declare them explicitly under `[flags]`.
 
+**Values passed as defines do not stay secret.** They remain in the firmware under `build/` and in the board's flash, and they can appear in the command lines shown by a build error, in serial logs, in failure messages, and in reports. This cannot be prevented completely, so:
+
+- Use values made for testing that do no harm if they leak, such as a test-only Wi-Fi network.
+- Do not publish or hand over `build/`, logs, or reports without checking what is in them. GitHub Actions masks its secrets in the log view, but not inside files uploaded as artifacts.
+- Erase the whole flash before giving a board away ([`06_erase_flash`](examples/06_erase_flash/README.md)).
+
+Passing a value at run time through `dut` keeps it out of the firmware as a define. It still ends up in the flash or the logs if the sketch stores or prints it.
+
 The plugin injects these defines/flags through `arduino-cli compile --build-property <property>=...` and auto-selects an empty property so board-defined flags are not overwritten. It prefers `build.extra_flags`, then `build.defines`; if ESP32 board options occupy both, it falls back to empty C/C++ compile flag properties such as `compiler.cpp.extra_flags` and `compiler.c.extra_flags`. You can pin the property explicitly to skip the detection probe (about one second faster):
 
 ```toml

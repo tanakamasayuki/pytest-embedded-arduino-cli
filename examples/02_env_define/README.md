@@ -12,13 +12,14 @@ This sample demonstrates compile-time defines loaded from environment variables.
 
 This sample defines `default_profile: esp32`, so it also works without `--profile`.
 
-Use this approach when the sketch needs values that differ by environment, such as a Wi-Fi AP name or an API key.
+Use this approach when the sketch needs values that differ by environment, such as a test Wi-Fi AP name or a server to connect to.
 
 You can also pass such values at runtime over serial through `dut`, but that requires receive-side handling in the sketch, and serial-based setup can sometimes be less stable.
 This example uses compile-time defines to avoid that extra runtime exchange.
 
 Either approach is valid.
 If embedding the value into the firmware is not acceptable, for example when handling sensitive information, pass it at runtime through `dut` instead.
+Define values can remain in `build/`, the board's flash, logs, and reports. Use a test-only Wi-Fi network that does no harm if it leaks ([details](../../README.md)).
 
 Set environment variables before running it.
 

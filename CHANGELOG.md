@@ -7,6 +7,8 @@
 - (JA) Examples: ガイドに沿うように見直し。起動後に 1 回だけ出す文字列に頼るのをやめ、sketch が応答するまでテストから問い合わせるようにした。これまでは、port を開くのが遅いときや、開くとリセットされる board で取りこぼしていた。値は行末まで読むようにし、`BOOT_COUNT 1` が 12 でも通る問題をなくした。`02_env_define` に、README で説明していた `esp32s3` profile を追加し、Wi-Fi の接続が進まないときは sketch が接続をやり直すようにした。
 - (EN) Docs: recommend asking from pytest on real hardware; repeating `READY` in the sketch is not enough on boards that reset when the port is opened.
 - (JA) Docs: 実機では pytest から問い合わせる方法を推奨。port を開くとリセットされる board では、sketch が `READY` を繰り返すだけでは足りない。
+- (EN) Docs: explain where values passed as defines can leak (`build/`, flash, logs, reports), and to use test-only values.
+- (JA) Docs: define で渡した値が漏れうる場所（`build/`、flash、ログ、レポート）と、テスト専用の値を使うことを説明。
 - (EN) Docs: update the GitHub Actions versions in the workflow samples to those running on Node.js 24.
 - (JA) Docs: ワークフローの例の GitHub Actions を、Node.js 24 で動く版に更新。
 
