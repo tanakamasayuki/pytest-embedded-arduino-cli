@@ -53,12 +53,12 @@ host と device の 2 つは、この後ずっと出てきます。**host 側**�
 void setup()
 {
   Serial.begin(115200);
-  delay(1000);
-  Serial.println("hello from arduino");
 }
 
 void loop()
 {
+  Serial.println("hello from arduino");
+  delay(1000);
 }
 ```
 
@@ -68,7 +68,7 @@ def test_hello(dut):
     dut.expect_exact("hello from arduino")
 ```
 
-sketch が `Serial.println` で出した 1 行を、テストが `dut.expect_exact` で待っています。この対応が基本形です。
+sketch が `Serial.println` で出した行を、テストが `dut.expect_exact` で待っています。この対応が基本形です。繰り返し出しているのは、port が開くのはボードの起動から数秒後で、起動時に 1 回だけ出した行は取りこぼすことがあるためです。
 
 `Serial.begin(115200)` の速度は、テスト側と合わせてください。この plugin の既定は 115200 で、変えたいときは `--baud` を使います。ここが食い違うと文字化けした行が届きます。
 

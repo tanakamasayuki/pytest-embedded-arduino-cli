@@ -460,7 +460,7 @@ After that, `dut` and `peers` are set up in the order the test function lists th
 With `def test_x(dut, peers)`, the primary is connected before the peers are uploaded. With `def test_x(peers, dut)`, the peers are uploaded and connected first.
 
 On real serial hardware, short boot-time messages can be missed if a sketch prints them immediately after reset or upload.
-Host Arduino core socket runs often keep enough output for this not to matter, but hardware tests should use a startup delay, repeated READY message, or an explicit handshake from Python before relying on early output.
+Host Arduino core socket runs often keep enough output for this not to matter, but hardware tests should use a repeated READY message or an explicit handshake from Python before relying on early output. A fixed startup delay is not reliable: the time until the port is opened depends on the load of the host, and more than 6 seconds has been measured.
 
 `sketch.yaml` is not extended for peer configuration.
 Each peer directory is a normal sketch directory with its own `.ino` and `sketch.yaml`.

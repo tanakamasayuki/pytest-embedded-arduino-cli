@@ -21,6 +21,6 @@ Example:
 uv run pytest -s examples/04_unity_basic --port=/dev/ttyUSB0
 ```
 
-The sketch runs two Unity test cases on boot and prints the standard Unity summary.
+The sketch repeats `READY` until the test answers, then runs two Unity test cases and prints the standard Unity summary.
 
 The actual sketch lives under `unity_basic/`.

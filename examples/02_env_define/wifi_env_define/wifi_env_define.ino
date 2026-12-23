@@ -5,7 +5,13 @@ constexpr unsigned long WIFI_TIMEOUT_MS = 30000;
 void setup()
 {
   Serial.begin(115200);
-  delay(1000);
+
+  // pytest opens the port seconds after the board has started, so repeat until it answers.
+  while (Serial.available() == 0)
+  {
+    Serial.println("READY");
+    delay(200);
+  }
 
   if (String(WIFI_SSID).isEmpty())
   {

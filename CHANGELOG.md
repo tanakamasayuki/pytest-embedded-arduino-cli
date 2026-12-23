@@ -1,6 +1,12 @@
 # Changelog / 変更履歴
 
 ## Unreleased
+- (EN) Examples: update `esp32:esp32` to 4.0.0.
+- (JA) Examples: `esp32:esp32` を 4.0.0 に更新。
+- (EN) Examples: fix sketches that printed their result once, one second after boot. pytest opens the port 2 to 6 seconds after the upload resets the board, so the tests could miss it; the sketches now repeat `READY` until the test answers.
+- (JA) Examples: 起動の 1 秒後に結果を 1 回だけ出していた sketch を修正。pytest が port を開くのは upload のリセットから 2〜6 秒後なので、テストが取りこぼすことがあった。テストが応答するまで `READY` を繰り返すようにした。
+- (EN) Docs: update the GitHub Actions versions in the workflow samples to those running on Node.js 24.
+- (JA) Docs: ワークフローの例の GitHub Actions を、Node.js 24 で動く版に更新。
 
 ## 1.14.0
 - (EN) Stop an `arduino-cli upload` that hangs, with all its child processes, and fail the test instead of blocking pytest and the device lock forever; arduino-cli 1.6.0 and 1.6.1 can hang in port discovery. `--upload-stall-timeout=SECONDS` (default 300) limits the time without output, so a slow upload that keeps printing its progress is not stopped, and `--upload-timeout=SECONDS` (default 1800) limits the whole upload; `0` disables either. If the upload tool had not started, the upload is retried once with a pytest warning. Adds a dependency on `psutil`.

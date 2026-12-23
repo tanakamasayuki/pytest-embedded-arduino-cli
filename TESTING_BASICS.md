@@ -53,12 +53,12 @@ This is the central pairing. A sketch and test go together, and running them als
 void setup()
 {
   Serial.begin(115200);
-  delay(1000);
-  Serial.println("hello from arduino");
 }
 
 void loop()
 {
+  Serial.println("hello from arduino");
+  delay(1000);
 }
 ```
 
@@ -68,7 +68,7 @@ def test_hello(dut):
     dut.expect_exact("hello from arduino")
 ```
 
-The sketch prints one line with `Serial.println` and the test waits for it with `dut.expect_exact`. That pairing is the basic shape.
+The sketch prints a line with `Serial.println` and the test waits for it with `dut.expect_exact`. That pairing is the basic shape. The line is repeated because the port is opened some seconds after the board has started, so a line printed only once at startup can be missed.
 
 Match the speed in `Serial.begin(115200)` with the test side. This plugin defaults to 115200, and `--baud` changes it. A mismatch delivers garbled lines.
 

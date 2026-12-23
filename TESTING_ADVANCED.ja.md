@@ -1132,11 +1132,11 @@ jobs:
       matrix:
         profile: [host, uno, esp32]
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
-      - uses: astral-sh/setup-uv@v6
+      - uses: astral-sh/setup-uv@v10.4.2
       - uses: arduino/setup-arduino-cli@v2
 
       - name: Update sketch.yaml to the latest versions (not committed)
@@ -1149,7 +1149,7 @@ jobs:
       - name: Build with the latest versions
         run: uv run pytest examples --profile=${{ matrix.profile }} --run-mode=build
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: latest-report-${{ matrix.profile }}

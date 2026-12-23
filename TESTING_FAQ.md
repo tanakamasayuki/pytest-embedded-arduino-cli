@@ -307,8 +307,8 @@ jobs:
   unit:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
-      - uses: astral-sh/setup-uv@v6
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
         with:
           enable-cache: true
           cache-dependency-glob: tests/uv.lock
@@ -330,9 +330,9 @@ jobs:
       matrix:
         profile: [esp32s3, esp32p4, esp32s2]
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: arduino/setup-arduino-cli@v2
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: |
             ~/.arduino15
@@ -376,16 +376,16 @@ permissions:
   contents: write
 
 steps:
-  - uses: actions/checkout@v4
+  - uses: actions/checkout@v7
   - name: Install SDL2
     run: |
       sudo apt-get update
       sudo apt-get install -y libsdl2-dev
   - uses: arduino/setup-arduino-cli@v2
-  - uses: actions/setup-python@v5
+  - uses: actions/setup-python@v7
     with:
       python-version: "3.13"
-  - uses: astral-sh/setup-uv@v5
+  - uses: astral-sh/setup-uv@v10.4.2
   - name: Capture screenshots and build gallery
     run: uv run pytest screenshot/ -v
   - name: Commit gallery
@@ -399,7 +399,7 @@ steps:
       fi
   - name: Upload gallery artifact
     if: always()
-    uses: actions/upload-artifact@v4
+    uses: actions/upload-artifact@v7
     with:
       name: gallery
       path: docs
